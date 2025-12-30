@@ -59,7 +59,7 @@ const Home: FC = () => {
         <Reorder.Group axis="y" values={todos} onReorder={setTodos}>
           {todos.map(todo => (
             <Reorder.Item key={todo.id} value={todo}>
-              <div className="rounded-lg border p-3 shadow">
+              <div className="flex flex-col gap-3 rounded-lg border p-3 shadow">
                 <div>
                   <span className="font-bold">Todo: </span>
                   {todo.todo}
@@ -71,6 +71,7 @@ const Home: FC = () => {
                 <div>
                   <span className="font-bold">Is Completed: </span>
                   <Checkbox
+                    className="cursor-pointer"
                     checked={todo.completed}
                     onClick={() => {
                       const isTodoFromServer = todosApi.find(t => t.id === todo.id);
@@ -91,7 +92,11 @@ const Home: FC = () => {
                 </div>
                 <Dialog>
                   <DialogTrigger asChild>
-                    <AnimatedButton variant="destructive" size="sm" className="bg-red-400">
+                    <AnimatedButton
+                      variant="destructive"
+                      size="sm"
+                      className="w-48 bg-red-400"
+                    >
                       Delete Todo
                     </AnimatedButton>
                   </DialogTrigger>
