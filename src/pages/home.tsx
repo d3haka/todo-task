@@ -77,7 +77,9 @@ const Home: FC = () => {
                       if (isTodoFromServer)
                         mutate({ todoId: todo.id, params: { completed: !todo.completed } });
                       else {
-                        const filteredTodos = todos.filter(t => t.id !== todo.id);
+                        const filteredTodos = todos.filter(
+                          t => t.id !== todo.id || t.todo !== todo.todo,
+                        );
                         setTodos([
                           { ...todo, completed: !todo.completed },
                           ...filteredTodos,
@@ -110,7 +112,9 @@ const Home: FC = () => {
                             const isTodoFromServer = todosApi.find(t => t.id === todo.id);
                             if (isTodoFromServer) deleteMutate(todo.id);
                             else {
-                              const filteredTodos = todos.filter(t => t.id !== todo.id);
+                              const filteredTodos = todos.filter(
+                                t => t.id !== todo.id || t.todo !== todo.todo,
+                              );
                               setTodos(filteredTodos);
                             }
                           }}
